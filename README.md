@@ -156,7 +156,7 @@ Bug reports, ideas and fixes are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md
 ## Acknowledgements
 
 - Inspired by [Open Multiple URLs](https://github.com/htrinter/Open-Multiple-URLs), Copy All URLs (Free) and [CRX Extractor/Downloader](https://chromewebstore.google.com/detail/crx-extractordownloader/ajkhmmldknmfjnmeedkbkkojgobmljda). The code was written from scratch and includes none of theirs.
-- Font: [Darker Grotesque](https://github.com/bettergui/DarkerGrotesque), [OFL](extension/ui/darker-OFL.txt). The glass bar of the website is adapted from liquid-glass, by tombanaszek1-sketch, [MIT](docs/liquid-glass-LICENSE.txt).
+- Font: [Darker Grotesque](https://github.com/bettergui/DarkerGrotesque), [OFL](extension/ui/darker-OFL.txt).
 - Film music: “Galactic Rap” by [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened and mixed with voice and sound effects. Narration made with ElevenLabs.
 
 ## Star History

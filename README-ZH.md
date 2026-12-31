@@ -156,7 +156,7 @@ node --test test/*.test.mjs
 ## 致谢
 
 - 灵感来自 [Open Multiple URLs](https://github.com/htrinter/Open-Multiple-URLs)、Copy All URLs (Free) 和 [CRX Extractor/Downloader](https://chromewebstore.google.com/detail/crx-extractordownloader/ajkhmmldknmfjnmeedkbkkojgobmljda)。代码从零编写，不含它们的任何代码。
-- 字体：[Darker Grotesque](https://github.com/bettergui/DarkerGrotesque)，[OFL](extension/ui/darker-OFL.txt)。网站的玻璃导航栏改编自 tombanaszek1-sketch 的 liquid-glass，[MIT](docs/liquid-glass-LICENSE.txt)。
+- 字体：[Darker Grotesque](https://github.com/bettergui/DarkerGrotesque)，[OFL](extension/ui/darker-OFL.txt)。
 - 影片音乐：[Kevin MacLeod](https://incompetech.com/music/royalty-free/) 的 “Galactic Rap”，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，经过剪短并与旁白和音效混合。旁白由 ElevenLabs 制作。
 
 ## Star History

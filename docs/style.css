@@ -1,7 +1,7 @@
 @font-face { font-family: "Darker Grotesque"; src: url(darker.woff2) format('woff2'); font-weight: 300 900; font-display: swap; }
 :root { color-scheme: light dark; --day: #c4d3d6; --night: #0b1012; --sky: light-dark(#c4d3d6, #0b1012); --ink: light-dark(#0b1012, #d9e4e6); --soft: light-dark(#38474c, #9db0b5); --on: light-dark(#e4eef0, #0b1012); --line: light-dark(#0b101233, #c4d3d640); --p: clamp(20px, 4.5vw, 84px); }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { scroll-behavior: smooth; scroll-padding-top: 73px; }
 body { background: var(--sky); color: var(--ink); font: 500 23px/1.25 "Darker Grotesque", system-ui, sans-serif; }
 a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 8px; }
@@ -9,16 +9,44 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1.5px
 .skip { position: fixed; top: -80px; left: 16px; z-index: 9; background: var(--ink); color: var(--on); padding: 10px 18px 14px; border-radius: 99px; }
 .skip:focus { top: 12px; }
 
-.glass { background: light-dark(#ffffff73, #1f2b2f8c); backdrop-filter: blur(14px) saturate(1.5); border-radius: 99px; box-shadow: inset 0 1px 0 light-dark(#ffffffb3, #ffffff33), inset 0 0 0 1px light-dark(#ffffff66, #ffffff1c); }
-.top { position: fixed; z-index: 5; top: 14px; left: 50%; translate: -50%; width: max-content; max-width: calc(100% - 24px); display: flex; align-items: center; padding: 5px; font-size: 20px; font-weight: 650; line-height: 1; color: light-dark(#0b1012, #e4eef0); }
-.top a { text-decoration: none; padding: 11px 16px 15px; border-radius: 99px; white-space: nowrap; min-height: 44px; }
-.top a:hover { background: light-dark(#0b101214, #ffffff1a); }
-.top .name { display: flex; align-items: center; gap: 9px; padding: 0 14px 0 5px; font-weight: 800; }
-.top .name span { padding-bottom: 5px; }
-.top .name img { border-radius: 10px; display: block; }
-.go, .top a.go { display: inline-block; background: var(--ink); color: var(--on); border: 0; border-radius: 99px; padding: 15px 30px 21px; font: 700 24px/1 "Darker Grotesque", system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: scale .15s, opacity .15s; }
-.top a.go { padding: 11px 20px 15px; font-size: 20px; }
-.go:hover, .top a.go:hover { background: color-mix(in srgb, var(--ink) 82%, var(--sky)); }
+/* The header: Cassiopeia. --k goes from 0 (a constellation) to 1 (a bar) as the page scrolls. */
+.cass { --k: 0; position: fixed; z-index: 5; inset: 0 0 auto; height: 74px; pointer-events: none; font-size: 21px; font-weight: 700; line-height: 1; }
+.cass::before { content: ""; position: absolute; inset: 0; background: light-dark(#c4d3d6f2, #0b1012f2); border-bottom: 1.5px solid var(--line); opacity: var(--k); }
+.cass a, .cass button { pointer-events: auto; }
+.cass .name { position: absolute; left: var(--p); top: 15px; display: flex; align-items: center; gap: 11px; text-decoration: none; font-size: 27px; font-weight: 800; letter-spacing: -.03em; }
+.cass .name img { display: block; border-radius: 12px; } .cass .name span { padding-bottom: 5px; }
+.cass nav { --e: 62px; --amp: 88px; position: absolute; inset: 0 calc(var(--p) - 10px) auto 44%; height: 74px; }
+.cass svg { position: absolute; inset: 0; width: 100%; height: 170px; overflow: visible; fill: currentColor; }
+.cass path { fill: none; stroke: currentColor; stroke-width: 1.8; }
+.ring { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-dasharray: 1; stroke-dashoffset: 1; rotate: -90deg; transform-box: fill-box; transform-origin: center; transition: stroke-dashoffset .3s cubic-bezier(.23, 1, .32, 1); }
+.ring.on { stroke-dashoffset: 0; }
+.star { position: absolute; left: calc(var(--e) + var(--i) * (100% - 2 * var(--e)) / 4); top: calc(22px + var(--y) * var(--amp) * (1 - var(--k))); translate: -50% -14px; min-width: 64px; min-height: 60px; padding: 30px 8px 8px; display: flex; justify-content: center; border: 0; background: none; color: inherit; font: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.star b { font-weight: 800; } .star i { font-style: normal; }
+.cass .star.go { min-height: 46px; padding: 10px 22px 15px; font-size: 21px; translate: -50% -50%; top: calc(37px + var(--y) * var(--amp) * (1 - var(--k))); background: var(--ink); color: var(--on); }
+
+/* The menu: the other half of the day. It opens like an aperture, from the star that calls it. */
+html:has(#sky:popover-open) { overflow: hidden; } html:has(#sky:popover-open) :is(body, .cass) { margin-right: var(--bar, 0px); }
+#sky { --bg: light-dark(#0b1012, #c4d3d6); position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden auto; background: var(--bg); color: light-dark(#c4d3d6, #0b1012); clip-path: circle(0 at 48% 108px); transition: clip-path .4s cubic-bezier(.77, 0, .175, 1), overlay .4s allow-discrete, display .4s allow-discrete; }
+#sky:popover-open { clip-path: circle(142% at 48% 108px); transition-duration: .8s; }
+@starting-style { #sky:popover-open { clip-path: circle(0 at 48% 108px); } }
+#sky canvas, .drawn { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.drawn line { stroke: currentColor; stroke-width: 1.2; stroke-opacity: .4; stroke-dasharray: 1; animation: join .45s cubic-bezier(.23, 1, .32, 1); }
+@keyframes join { from { stroke-dashoffset: 1; } }
+#sky ol { position: relative; height: 100%; min-height: 560px; padding: 0; list-style: none; }
+#sky li { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); }
+#sky ol a { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; text-decoration: none; padding: 8px 14px 14px 0; }
+#sky i { grid-row: 1; position: relative; width: var(--r); height: var(--r); border-radius: 50%; background: currentColor; }
+#sky i::after { content: ""; position: absolute; inset: -9px; border: 1.8px solid; border-radius: 50%; opacity: 0; scale: .7; transition: scale .3s cubic-bezier(.23, 1, .32, 1), opacity .2s; }
+#sky ol a:is(:hover, :focus-visible) i::after { opacity: 1; scale: 1; }
+#sky ol a > b { font-size: 25px; font-weight: 700; line-height: 1; padding-bottom: 4px; }
+#sky ol a > span { grid-column: 1 / 3; font-size: clamp(50px, 5.6vw, 104px); font-weight: 800; line-height: .8; letter-spacing: -.055em; padding-bottom: .1em; }
+#sky small { grid-column: 1 / 3; font-size: 23px; font-weight: 600; } #sky small b { margin-left: 10px; font-weight: 800; }
+.edge { position: absolute; right: var(--p); top: 14px; display: flex; gap: 8px; align-items: center; }
+.edge a, .edge button { min-height: 46px; padding: 10px 22px 15px; border: 0; border-radius: 99px; background: none; color: inherit; font: 700 21px/1 "Darker Grotesque", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.edge a:hover { text-decoration: underline; } .edge button { background: light-dark(#c4d3d6, #0b1012); color: var(--bg); }
+
+.go { display: inline-block; background: var(--ink); color: var(--on); border: 0; border-radius: 99px; padding: 15px 30px 21px; font: 700 24px/1 "Darker Grotesque", system-ui, sans-serif; text-decoration: none; cursor: pointer; transition: scale .15s, opacity .15s; }
+.go:hover, .cass .star.go:hover { background: color-mix(in srgb, var(--ink) 82%, var(--sky)); }
 .go:active { scale: .97; }
 
 .night { position: relative; height: 100svh; min-height: 600px; overflow: hidden; }
@@ -64,8 +92,13 @@ footer a { padding: 8px 0; }
 
 @media (max-width: 760px) {
   body { font-size: 21px; }
-  .top .wide { display: none; }
-  .ask { top: 84px; } .ask p { font-size: 34px; }
+  .cass { font-size: 19px; } .cass .wide, .cass .name span { display: none; } .star:has(b:not(:empty)) i { font-size: 0; }
+  .cass nav { --e: 46px; --amp: 44px; inset: 0 32px auto 58px; } .cass svg { height: 130px; } .cass .star.go { padding: 10px 16px 15px; font-size: 20px; }
+  #sky, #sky:popover-open { --at: 108px 66px; } #sky { clip-path: circle(0 at var(--at)); } #sky:popover-open { clip-path: circle(142% at var(--at)); }
+  @starting-style { #sky:popover-open { clip-path: circle(0 at 108px 66px); } }
+  #sky ol { display: grid; align-content: space-evenly; min-height: 600px; padding: 74px 20px 20px; } #sky li { position: static; margin-left: calc(var(--y) * .3%); }
+  #sky ol a { grid-template-columns: 34px auto 1fr; gap: 0 12px; padding: 4px 0 8px; } #sky i { justify-self: center; scale: .8; } #sky ol a > b { font-size: 21px; } #sky ol a > span { grid-column: 3; font-size: 45px; } #sky small { grid-column: 3; font-size: 20px; }
+  .ask { top: 142px; } .ask p { font-size: 34px; }
   .night h1 { font-size: 31.5vw; bottom: 9svh; }
   .two > :first-child, .two > :last-child { grid-column: 1 / 13; }
   .list li { font-size: 22px; } .list b, .steps li::before { font-size: 38px; }
@@ -73,5 +106,4 @@ footer a { padding: 8px 0; }
   .asked { grid-template-columns: 1fr; }
   .film { border-radius: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-@media (prefers-reduced-transparency: reduce) { .glass { background: light-dark(#e4eef0, #1f2b2f); backdrop-filter: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }

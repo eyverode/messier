@@ -8,7 +8,7 @@ const TRACKS = { en: 'English', zh: '简体中文', de: 'Deutsch', es: 'Español
 const T = {
   en: {
     desc: 'A free Chrome extension that writes down the links of all your tabs, opens many at once and saves extensions as ZIP or CRX.',
-    skip: 'Skip to content', film: 'Film', code: 'Code', other: 'Español', otherHref: 'es/', get: 'Download',
+    skip: 'Skip to content', menu: 'Menu', close: 'Close', star: 'Star', film: 'Film', code: 'Code', catalogue: ['Your list', 'Open many', 'Extensions', 'Film', 'Requests', 'Limits', 'Install', 'Source code'], other: 'Español', otherHref: 'es/', get: 'Download',
     open: 'You have 45 things shining.', done: '45 links, in order. You can close them now.', on: 'Write them down', off: 'Wipe the numbers',
     lH: 'Write it down and keep looking.', lP: 'One click copies the link of every tab, in this window or in all of them: plain, or as Markdown with each page’s title.', lN: 'Messier keeps nothing inside. The list is text, and it’s yours.',
     tryL: 'Paste any mess and see what it finds', sample: 'Trip notes: the comet talk is at www.example.com/tickets, and Charles is here https://en.wikipedia.org/wiki/Charles_Messier. The nebula he got wrong: https://en.wikipedia.org/wiki/Crab_Nebula. Oh, and example.org! Don’t write to me@example.com', many: '$ links, in order', one: '1 link', none: 'No links yet',
@@ -26,7 +26,7 @@ const T = {
   },
   es: {
     desc: 'Una extensión gratis para Chrome que apunta los enlaces de todas tus pestañas, abre muchos a la vez y guarda extensiones en ZIP o CRX.',
-    skip: 'Ir al contenido', film: 'Video', code: 'Código', other: 'English', otherHref: '../', get: 'Descargar',
+    skip: 'Ir al contenido', menu: 'Menú', close: 'Cerrar', star: 'Estrella', film: 'Video', code: 'Código', catalogue: ['Tu lista', 'Abrir muchos', 'Extensiones', 'Video', 'Peticiones', 'Límites', 'Instalar', 'Código fuente'], other: 'English', otherHref: '../', get: 'Descargar',
     open: 'Tienes 45 cosas brillando.', done: '45 enlaces, en orden. Ya puedes cerrar.', on: 'Apuntarlas', off: 'Borrar los números',
     lH: 'Apúntalo y sigue buscando.', lP: 'Un clic copia el enlace de cada pestaña, de esta ventana o de todas: en texto, o en Markdown con el título de cada página.', lN: 'Messier no guarda nada dentro. La lista es texto, y es tuya.',
     tryL: 'Pega cualquier lío y mira qué encuentra', sample: 'Notas del viaje: la charla del cometa está en www.example.com/entradas, y Charles, aquí https://es.wikipedia.org/wiki/Charles_Messier. La nebulosa con la que se confundió: https://es.wikipedia.org/wiki/Nebulosa_del_Cangrejo. ¡Ah, y example.org! No escribas a yo@example.com', many: '$ enlaces, en orden', one: '1 enlace', none: 'Aún no hay enlaces',
@@ -46,12 +46,17 @@ const T = {
 const attr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const film = existsSync(at('docs/film-en.en.vtt'));
 
+// Every section has a clean address: /messier/film, never #film. A small page of the same name brings people here.
+const ROUTES = ['list', 'open', 'extensions', 'film', 'requests', 'limits', 'install'];
+// Where each one shines in the menu: left %, top %, size of the star
+const SKY = [[7, 17, 30], [39, 10, 17], [69, 25, 23], [15, 45, 15], [45, 40, 26], [73, 57, 17], [9, 73, 21], [42, 70, 34]];
+
 const page = (l, t, up) => `<!doctype html>
 <html lang="${l}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'">
 <title>Messier</title>
 <meta name="description" content="${attr(t.desc)}">
 <meta name="theme-color" content="#c4d3d6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1012" media="(prefers-color-scheme: dark)">
@@ -61,25 +66,34 @@ const page = (l, t, up) => `<!doctype html>
 </head>
 <body>
 <a class="skip" href="#content">${t.skip}</a>
-<nav class="top glass"><a class="name" href="#content"><img src="${up}icon.png" alt="" width="36" height="36"><span>Messier</span></a><a class="wide" href="#film">${t.film}</a><a class="wide" href="${REPO}">${t.code}</a><a href="${t.otherHref}" lang="${l === 'en' ? 'es' : 'en'}">${t.other}</a><a class="go" href="${ZIP}">${t.get}</a></nav>
+<header class="cass"><a class="name" href="./"><img src="${up}icon.png" alt="" width="44" height="44"><span>Messier</span></a>
+<nav><svg aria-hidden="true"><path/></svg>
+<button type="button" class="star" style="--i:0;--y:1" popovertarget="sky"><span>${t.menu}</span></button>
+<a class="star wide" style="--i:1;--y:0" href="film" data-go><span>${t.film}</span></a>
+<a class="star" style="--i:2;--y:.72" href="${REPO}"><span><i>${t.code}</i> <b data-count></b></span></a>
+<a class="star wide" style="--i:3;--y:.06" href="${t.otherHref}" lang="${l === 'en' ? 'es' : 'en'}"><span>${t.other}</span></a>
+<a class="star go" style="--i:4;--y:.9" href="${ZIP}">${t.get}</a></nav></header>
+<div id="sky" popover aria-label="${t.menu}"><canvas aria-hidden="true"></canvas><svg class="drawn" aria-hidden="true"></svg>
+<ol>${t.catalogue.map((name, i) => `<li style="--x:${SKY[i][0]};--y:${SKY[i][1]};--r:${SKY[i][2]}px"><a href="${ROUTES[i] ?? REPO}"${ROUTES[i] ? ' data-go' : ''}><i></i><b>M${i + 1}</b><span>${name}</span>${ROUTES[i] ? '' : `<small>eyverode/messier <b data-count>${t.star}</b></small>`}</a></li>`).join('')}</ol>
+<div class="edge"><a href="${t.otherHref}" lang="${l === 'en' ? 'es' : 'en'}">${t.other}</a><button type="button" popovertarget="sky" popovertargetaction="hide">${t.close}</button></div></div>
 <main id="content">
 <section class="night"><canvas aria-hidden="true"></canvas><h1 aria-label="Messier"><span id="name" aria-hidden="true">Messier</span></h1>
   <div class="ask"><p id="line" role="status" data-open="${t.open}" data-done="${t.done}">${t.open}</p><button class="go" id="number" data-on="${t.on}" data-off="${t.off}">${t.on}</button></div></section>
-<section class="band dark two">
+<section class="band dark two" data-route="list">
   <div><h2>${t.lH}</h2><p class="say">${t.lP}</p><p class="note">${t.lN}</p><div style="width:100%"><label for="text">${t.tryL}</label><textarea id="text" rows="5" spellcheck="false">${t.sample}</textarea></div></div>
   <div><p id="total" role="status" data-many="${t.many}" data-one="${t.one}" data-none="${t.none}"></p><ol class="list" id="list" tabindex="0" aria-labelledby="total"></ol></div>
 </section>
-<section class="band two"><div><h2>${t.oH}</h2></div><div><p class="say">${t.oP}</p><p class="note" style="margin-top:20px">${t.oN}</p></div></section>
-<section class="band dark two"><div><h2>${t.sH}</h2></div><div><p class="say">${t.sP}</p><p class="note" style="margin-top:20px">${t.sN}</p></div></section>
-<section class="band" id="film"><h2>${t.fH}</h2><div class="film"><video data-sonido controls muted playsinline preload="none" poster="${up}film-en.jpg" src="${up}film-en.mp4" aria-label="${t.fA}">${film ? Object.entries(TRACKS).map(([k, n]) => `<track kind="subtitles" srclang="${k}" label="${n}" src="${up}film-en.${k}.vtt">`).join('') : ''}</video></div></section>
-<section class="band dark"><div class="two"><div><h2>${t.aH}</h2></div><div><p class="say">${t.aP}</p></div></div><div class="asked">
+<section class="band two" data-route="open"><div><h2>${t.oH}</h2></div><div><p class="say">${t.oP}</p><p class="note" style="margin-top:20px">${t.oN}</p></div></section>
+<section class="band dark two" data-route="extensions"><div><h2>${t.sH}</h2></div><div><p class="say">${t.sP}</p><p class="note" style="margin-top:20px">${t.sN}</p></div></section>
+<section class="band" id="film" data-route="film"><h2>${t.fH}</h2><div class="film"><video data-sonido controls muted playsinline preload="none" poster="${up}film-en.jpg" src="${up}film-en.mp4" aria-label="${t.fA}">${film ? Object.entries(TRACKS).map(([k, n]) => `<track kind="subtitles" srclang="${k}" label="${n}" src="${up}film-en.${k}.vtt">`).join('') : ''}</video></div></section>
+<section class="band dark" data-route="requests"><div class="two"><div><h2>${t.aH}</h2></div><div><p class="say">${t.aP}</p></div></div><div class="asked">
   <figure><blockquote cite="${ISSUES}3">${t.q1}</blockquote><figcaption><a href="${ISSUES}3">${t.q1by}</a></figcaption><p>${t.a1}</p><figcaption>${t.a1n}</figcaption></figure>
   <figure><blockquote cite="${ISSUES}44">${t.q2}</blockquote><figcaption><a href="${ISSUES}44">${t.q2by}</a></figcaption><p>${t.a2}</p></figure></div></section>
-<section class="band two"><div><h2>${t.nH}</h2></div><ul class="plain">${t.limits.map(x => `<li>${x}</li>`).join('')}</ul></section>
-<section class="band dark two" id="install"><div><h2>${t.iH}</h2><div class="actions"><a class="go" href="${ZIP}">${t.dl}</a><a href="${REPO}">${t.src}</a></div><p class="note">${t.free}</p></div><ol class="steps">${t.steps.map(x => `<li><span>${x}</span></li>`).join('')}</ol></section>
+<section class="band two" data-route="limits"><div><h2>${t.nH}</h2></div><ul class="plain">${t.limits.map(x => `<li>${x}</li>`).join('')}</ul></section>
+<section class="band dark two" id="install" data-route="install"><div><h2>${t.iH}</h2><div class="actions"><a class="go" href="${ZIP}">${t.dl}</a><a href="${REPO}">${t.src}</a></div><p class="note">${t.free}</p></div><ol class="steps">${t.steps.map(x => `<li><span>${x}</span></li>`).join('')}</ol></section>
 <section class="band end"><p class="say">${t.story}</p><img src="${up}icon.png" alt="" width="128" height="128"></section>
 </main>
-<footer><span>${t.by} <a href="https://eyver.top/">eyverode</a></span><a href="${REPO}/blob/main/LICENSE">MIT</a><a href="${up}darker-OFL.txt">${t.thanks}</a><a href="${up}liquid-glass-LICENSE.txt">Liquid Glass, MIT</a><a href="${REPO}/blob/main/README${l === 'es' ? '-ES' : ''}.md#${l === 'es' ? 'agradecimientos' : 'acknowledgements'}">${t.music}</a></footer>
+<footer><span>${t.by} <a href="https://eyver.top/">eyverode</a></span><a href="${REPO}/blob/main/LICENSE">MIT</a><a href="${up}darker-OFL.txt">${t.thanks}</a><a href="${REPO}/blob/main/README${l === 'es' ? '-ES' : ''}.md#${l === 'es' ? 'agradecimientos' : 'acknowledgements'}">${t.music}</a></footer>
 <script src="${up}autoplay.js" data-acento="#c4d3d6" data-icono="#ffffff" data-fondo="#0b1012" defer></script>
 <script type="module" src="${up}page.js"></script>
 </body>
@@ -90,5 +104,15 @@ mkdirSync(at('docs/es/'), { recursive: true });
 writeFileSync(at('docs/index.html'), page('en', T.en, ''));
 writeFileSync(at('docs/es/index.html'), page('es', T.es, '../'));
 writeFileSync(at('docs/.nojekyll'), '');
-for (const f of ['page.js', 'heaven.js', 'autoplay.js', 'glass.js', 'style.css', 'liquid-glass-LICENSE.txt']) copyFileSync(at('site/' + f), at('docs/' + f));
+for (const r of ROUTES) for (const dir of ['', 'es/']) writeFileSync(at(`docs/${dir}${r}.html`), `<!doctype html>
+<html lang="${dir ? 'es' : 'en'}">
+<meta charset="utf-8">
+<title>Messier</title>
+<link rel="canonical" href="${SITE}${dir}">
+<meta property="og:title" content="Messier"><meta property="og:image" content="${SITE}og.jpg">
+<script>try { sessionStorage.messierRoute = '${r}' } catch {} location.replace('./')</script>
+<noscript><meta http-equiv="refresh" content="0;url=./"></noscript>
+</html>
+`);
+for (const f of ['page.js', 'cassiopeia.js', 'heaven.js', 'autoplay.js', 'style.css']) copyFileSync(at('site/' + f), at('docs/' + f));
 for (const f of ['ui/sound.js', 'ui/darker.woff2', 'ui/darker-OFL.txt', 'lib/links.js', 'icons/128.png']) copyFileSync(at('extension/' + f), at('docs/' + (f === 'icons/128.png' ? 'icon.png' : f.split('/')[1])));

@@ -1,0 +1,138 @@
+{
+ "titulo": "Messier, English voice-over",
+ "voz": {
+  "modo": "off",
+  "confirmado": "voz solo en inglés (2026-12-31)",
+  "idioma": "en",
+  "modelo": "eleven_v4",
+  "formato": "mp3_44100_128",
+  "ajustes": {
+   "stability": 0.45,
+   "similarity": 0.75
+  }
+ },
+ "pronuncia": {},
+ "reparto": {
+  "NARRADOR": {
+   "voice_id": "y3rSD4wgDj6FYvkNfOpm",
+   "origen": "biblioteca",
+   "nombre": "Adrian",
+   "caracter": "Someone who likes the night sky and is amused by your forty-five tabs"
+  }
+ },
+ "duracion": 24,
+ "escenas": [
+  {
+   "id": "e1",
+   "t": [
+    0.5,
+    2.9
+   ],
+   "lineas": [
+    {
+     "quien": "NARRADOR",
+     "texto": "You have forty-five tabs open.",
+     "direccion": "low, close, amused"
+    }
+   ],
+   "toma": 2,
+   "entrada": -0.11
+  },
+  {
+   "id": "e2",
+   "t": [
+    3.2,
+    5.3
+   ],
+   "lineas": [
+    {
+     "quien": "NARRADOR",
+     "texto": "One of them was important.",
+     "direccion": "dry, knowing"
+    }
+   ],
+   "toma": 2,
+   "entrada": -0.15
+  },
+  {
+   "id": "e3",
+   "t": [
+    5.8,
+    8.6
+   ],
+   "lineas": [
+    {
+     "quien": "NARRADOR",
+     "texto": "So write them all down.",
+     "direccion": "lifting, decided"
+    }
+   ],
+   "toma": 1,
+   "entrada": -0.14
+  },
+  {
+   "id": "e4",
+   "t": [
+    9.2,
+    12.3
+   ],
+   "lineas": [
+    {
+     "quien": "NARRADOR",
+     "texto": "One click copies every link, in order.",
+     "direccion": "clear, assured"
+    }
+   ],
+   "toma": 2,
+   "entrada": -0.08
+  },
+  {
+   "id": "e5",
+   "t": [
+    12.7,
+    15.9
+   ],
+   "lineas": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Paste any mess, and it opens every link inside.",
+     "direccion": "playful, quick"
+    }
+   ],
+   "toma": 1,
+   "entrada": -0.01
+  },
+  {
+   "id": "e6",
+   "t": [
+    16.3,
+    19.2
+   ],
+   "lineas": [
+    {
+     "quien": "NARRADOR",
+     "texto": "It even saves extensions, so you can look inside.",
+     "direccion": "curious"
+    }
+   ],
+   "toma": 2,
+   "entrada": -0.0
+  },
+  {
+   "id": "e7",
+   "t": [
+    19.7,
+    23.2
+   ],
+   "lineas": [
+    {
+     "quien": "NARRADOR",
+     "texto": "Messier. Everything that shines, written down.",
+     "direccion": "warm, quiet wonder"
+    }
+   ],
+   "toma": 2,
+   "entrada": -0.07
+  }
+ ]
+}

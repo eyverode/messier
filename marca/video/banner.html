@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>Messier</title>
+<style>@font-face{font-family:DG;src:url(darker.woff2);font-weight:300 900}html,body{margin:0;background:transparent}canvas{display:block;width:1280px;height:400px}</style>
+<canvas width="1280" height="400"></canvas>
+<script>
+// README banner, 8 s loop. Frame 0 is already the whole picture: a comet crosses and everything it passes that is not a comet gets its number.
+const DUR=window.DUR=8,W=1280,H=400,DAY='#c4d3d6',NIGHT='#0b1012',c=document.querySelector('canvas'),g=c.getContext('2d');
+const noise=(i,k)=>{const x=Math.sin(i*91.17+k*217.3)*24634.6;return x-Math.floor(x)};
+const cl=x=>Math.max(0,Math.min(1,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,mix=(a,b,k)=>a+(b-a)*k;
+const path=x=>[x,79+185*Math.max(0,(x-600)/800)**1.6];
+const DUST=Array.from({length:420},(_,i)=>[noise(i,5)*W,noise(i,6)*H,.4+noise(i,7)*.9]);
+const S=[];for(let k=0;S.length<27&&k<60000;k++){const x=44+noise(k,1)*1150,y=34+noise(k,2)*332,r=4+noise(k,3)**3*20;
+  if(x<650&&y>62&&y<345)continue;                      // the name and its line
+  if(Math.abs(y-path(x+30)[1])<r+17)continue;            // the comet's way
+  if(S.some(s=>(Math.abs(s[1]-y)<s[2]+r+20&&Math.abs(s[0]-x)<104)))continue;S.push([x,y,r])}
+S.sort((a,b)=>a[0]-b[0]);
+window.listo=Promise.all([document.fonts.load('800 100px DG'),document.fonts.load('700 30px DG'),document.fonts.load('600 40px DG')]);
+const T=(s,x,y,size,w,a=1,ls=-.05)=>{g.globalAlpha=a;g.font=`${w} ${size}px DG`;g.letterSpacing=ls*size+'px';g.fillText(s,x,y);g.globalAlpha=1};
+const dot=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+const A=2.75,B=6.35,FROM=-60,TO=1500,when=x=>A+(x+20-FROM)/(TO-FROM)*(B-A);
+window.render=t=>{t%=DUR;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.save();g.beginPath();g.roundRect(0,0,W,H,28);g.clip();g.fillStyle=DAY;g.fillRect(0,0,W,H);g.fillStyle=g.strokeStyle=NIGHT;
+  g.globalAlpha=.45;for(const[x,y,r]of DUST)dot(x,y,r);g.globalAlpha=1;
+  T('Messier',46,226,214,800,1,-.055);T('Write it down and keep looking.',56,300,48,600,1,-.02);
+  const X=mix(FROM,TO,u(t,A,B));
+  S.forEach(([x,y,r],i)=>{const gone=u(t,1.75+(S.length-i)*.022,2.05+(S.length-i)*.022),q=t<2.7?1-out(gone):out(u(t,when(x),when(x)+.4)),hit=t<2.7?0:Math.sin(3.1416*u(t,when(x)-.05,when(x)+.3));
+    dot(x,y,r*(1+.28*hit));if(q>0){g.lineWidth=2.2;g.beginPath();g.arc(x,y,r+7,-1.571,-1.571+6.283*q);g.stroke();T('M'+(i+1),x+r+13-(1-q)*8,y+8,27,700,q,-.02)}});
+  if(t>A&&t<B){const[hx,hy]=path(X);[[330,0,11,.85],[230,-20,5,.4],[215,20,5,.4]].forEach(([len,off,w,a])=>{const L=[],R=[];for(let i=0;i<=40;i++){const f=i/40,[x,y]=path(X-len*f),h=w*(1-f)**.8;L.push([x,y+off*f-h]);R.unshift([x,y+off*f+h])}
+      const G=g.createLinearGradient(hx,0,hx-len,0);G.addColorStop(0,`rgba(11,16,18,${a})`);G.addColorStop(.35,`rgba(11,16,18,${a*.45})`);G.addColorStop(1,'rgba(11,16,18,0)');g.fillStyle=G;g.beginPath();[...L,...R].forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.fill()});
+    g.fillStyle=NIGHT;dot(hx,hy,13);g.fillStyle=DAY;dot(hx,hy,7);g.fillStyle=NIGHT}
+  g.restore()};
+</script>

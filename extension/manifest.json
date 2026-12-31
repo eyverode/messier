@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Messier",
+  "version": "2.0.0",
+  "description": "__MSG_description__",
+  "default_locale": "en",
+  "minimum_chrome_version": "127",
+  "homepage_url": "https://eyver.top/messier/",
+  "permissions": ["tabs", "tabGroups", "storage", "downloads", "contextMenus", "search", "management", "activeTab", "scripting"],
+  "host_permissions": ["https://clients2.google.com/service/update2/crx*", "https://clients2.googleusercontent.com/crx/*"],
+  "web_accessible_resources": [{ "resources": ["popup/popup.html"], "matches": ["<all_urls>"] }],
+  "background": { "service_worker": "bg/worker.js", "type": "module" },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" } },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+M" } } },
+  "content_security_policy": { "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: chrome://extension-icon; connect-src https://clients2.google.com https://clients2.googleusercontent.com" }
+}

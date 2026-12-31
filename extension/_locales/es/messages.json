@@ -1,0 +1,134 @@
+{
+ "description": {
+  "message": "Apunta los enlaces de todas tus pestañas, abre muchos a la vez y guarda extensiones en ZIP o CRX."
+ },
+ "gather": {
+  "message": "Apuntar"
+ },
+ "release": {
+  "message": "Abrir"
+ },
+ "crack": {
+  "message": "Guardar"
+ },
+ "say_gather": {
+  "message": "Todo esto tienes abierto."
+ },
+ "say_release": {
+  "message": "Pega la lista. Sale todo a la vez."
+ },
+ "say_crack": {
+  "message": "¿Qué extensión guardamos?"
+ },
+ "all": {
+  "message": "Todas las ventanas"
+ },
+ "markdown": {
+  "message": "Markdown"
+ },
+ "unique": {
+  "message": "Sin repetidos"
+ },
+ "lazy": {
+  "message": "Cargar al verla"
+ },
+ "group": {
+  "message": "Agrupar"
+ },
+ "reverse": {
+  "message": "Al revés"
+ },
+ "shuffle": {
+  "message": "Mezclar"
+ },
+ "search": {
+  "message": "Buscar el resto"
+ },
+ "paste": {
+  "message": "Pega cualquier texto con enlaces"
+ },
+ "where": {
+  "message": "Busca entre las tuyas o pega enlaces o ID"
+ },
+ "pick": {
+  "message": "Convertir un archivo .crx en ZIP"
+ },
+ "copy": {
+  "message": "Copiar $1 enlaces"
+ },
+ "copy_one": {
+  "message": "Copiar $1 enlace"
+ },
+ "open": {
+  "message": "Abrir $1 enlaces"
+ },
+ "open_one": {
+  "message": "Abrir $1 enlace"
+ },
+ "open_none": {
+  "message": "Aún no hay enlaces"
+ },
+ "sure": {
+  "message": "¿Abrir los $1? Pulsa otra vez"
+ },
+ "gathered": {
+  "message": "$1 enlaces apuntados. Ya puedes cerrar."
+ },
+ "gathered_one": {
+  "message": "$1 enlace apuntado. Ya puedes cerrar."
+ },
+ "released": {
+  "message": "$1 pestañas abiertas."
+ },
+ "released_one": {
+  "message": "$1 pestaña abierta."
+ },
+ "refused": {
+  "message": "Chrome rechazó $1."
+ },
+ "cracking": {
+  "message": "Guardando…"
+ },
+ "cracked": {
+  "message": "Tu $1 está en Descargas."
+ },
+ "unavailable": {
+  "message": "La tienda no entrega esa extensión."
+ },
+ "not_crx": {
+  "message": "Eso no es un archivo CRX."
+ },
+ "failed": {
+  "message": "No ha salido. Inténtalo otra vez."
+ },
+ "menu_release": {
+  "message": "Abrir los enlaces seleccionados"
+ },
+ "menu_zip": {
+  "message": "Guardar esta extensión en ZIP"
+ },
+ "menu_crx": {
+  "message": "Guardar esta extensión en CRX"
+ },
+ "yours": {
+  "message": "Instaladas · Ctrl o Shift para elegir varias"
+ },
+ "by_hand": {
+  "message": "No viene de una tienda"
+ },
+ "none_found": {
+  "message": "Ninguna de las tuyas coincide."
+ },
+ "save_as": {
+  "message": "Guardar $1 en $2"
+ },
+ "cracking_many": {
+  "message": "Guardando $1…"
+ },
+ "cracked_many": {
+  "message": "$1 en Descargas."
+ },
+ "lost": {
+  "message": "$1 no salieron."
+ }
+}

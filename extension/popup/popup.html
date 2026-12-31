@@ -1,0 +1,28 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Messier</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<div id="shell">
+<div id="sky"></div>
+<p id="say" role="status" aria-live="polite"></p>
+<main>
+  <section id="gather">
+    <button class="go" id="copy"></button>
+    <div class="chips"><label><input type="checkbox" id="all"><span data-t="all"></span></label><label><input type="checkbox" id="markdown"><span data-t="markdown"></span></label><label><input type="checkbox" id="once"><span data-t="unique"></span></label></div>
+  </section>
+  <section id="release" hidden>
+    <textarea id="text" rows="5" spellcheck="false" data-p="paste"></textarea>
+    <div class="chips"><label><input type="checkbox" id="lazy"><span data-t="lazy"></span></label><label><input type="checkbox" id="unique"><span data-t="unique"></span></label><label><input type="checkbox" id="group"><span data-t="group"></span></label><label><input type="checkbox" id="reverse"><span data-t="reverse"></span></label><label><input type="checkbox" id="shuffle"><span data-t="shuffle"></span></label><label><input type="checkbox" id="search"><span data-t="search"></span></label></div>
+    <button class="go" id="open"></button>
+  </section>
+  <section id="crack" hidden>
+    <textarea id="where" rows="1" spellcheck="false" data-p="where"></textarea>
+    <h2 data-t="yours"></h2>
+    <ul id="list" role="grid" aria-multiselectable="true"></ul>
+    <div class="two" id="found"><button class="go" id="zip"></button><button class="go alt" id="crx"></button></div>
+    <button class="file" id="pick" data-t="pick"></button><input type="file" id="file" accept=".crx" hidden>
+  </section>
+</main>
+<nav role="tablist"><i></i><button role="tab" data-go="gather" data-t="gather"></button><button role="tab" data-go="release" data-t="release"></button><button role="tab" data-go="crack" data-t="crack"></button></nav>
+</div>
+<script type="module" src="popup.js"></script>
+</body></html>

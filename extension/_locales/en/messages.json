@@ -1,0 +1,134 @@
+{
+ "description": {
+  "message": "Write down the links of all your tabs, open many at once and save extensions as ZIP or CRX."
+ },
+ "gather": {
+  "message": "Copy"
+ },
+ "release": {
+  "message": "Open"
+ },
+ "crack": {
+  "message": "Save"
+ },
+ "say_gather": {
+  "message": "All of this is open."
+ },
+ "say_release": {
+  "message": "Paste the list. It all opens at once."
+ },
+ "say_crack": {
+  "message": "Which extension shall we save?"
+ },
+ "all": {
+  "message": "All windows"
+ },
+ "markdown": {
+  "message": "Markdown"
+ },
+ "unique": {
+  "message": "No repeats"
+ },
+ "lazy": {
+  "message": "Load when seen"
+ },
+ "group": {
+  "message": "Group them"
+ },
+ "reverse": {
+  "message": "Reverse"
+ },
+ "shuffle": {
+  "message": "Shuffle"
+ },
+ "search": {
+  "message": "Search the rest"
+ },
+ "paste": {
+  "message": "Paste any text with links"
+ },
+ "where": {
+  "message": "Search yours, or paste store links or IDs"
+ },
+ "pick": {
+  "message": "Turn a .crx file into a ZIP"
+ },
+ "copy": {
+  "message": "Copy $1 links"
+ },
+ "copy_one": {
+  "message": "Copy $1 link"
+ },
+ "open": {
+  "message": "Open $1 links"
+ },
+ "open_one": {
+  "message": "Open $1 link"
+ },
+ "open_none": {
+  "message": "No links yet"
+ },
+ "sure": {
+  "message": "Open all $1? Press again"
+ },
+ "gathered": {
+  "message": "$1 links copied. You can close them now."
+ },
+ "gathered_one": {
+  "message": "$1 link copied. You can close it now."
+ },
+ "released": {
+  "message": "$1 tabs open."
+ },
+ "released_one": {
+  "message": "$1 tab open."
+ },
+ "refused": {
+  "message": "Chrome refused $1."
+ },
+ "cracking": {
+  "message": "Saving…"
+ },
+ "cracked": {
+  "message": "Your $1 is in Downloads."
+ },
+ "unavailable": {
+  "message": "The store won't hand that one over."
+ },
+ "not_crx": {
+  "message": "That's not a CRX file."
+ },
+ "failed": {
+  "message": "That didn’t work. Try again."
+ },
+ "menu_release": {
+  "message": "Open the links in the selection"
+ },
+ "menu_zip": {
+  "message": "Save this extension as ZIP"
+ },
+ "menu_crx": {
+  "message": "Save this extension as CRX"
+ },
+ "yours": {
+  "message": "Installed · Ctrl or Shift to pick several"
+ },
+ "by_hand": {
+  "message": "Not from a store"
+ },
+ "none_found": {
+  "message": "None of yours match."
+ },
+ "save_as": {
+  "message": "Save $1 as $2"
+ },
+ "cracking_many": {
+  "message": "Saving $1…"
+ },
+ "cracked_many": {
+  "message": "$1 in Downloads."
+ },
+ "lost": {
+  "message": "$1 slipped."
+ }
+}

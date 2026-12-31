@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8"><title>Messier</title>
+<style>@font-face{font-family:DG;src:url(darker.woff2);font-weight:300 900}html,body{margin:0;background:#c4d3d6}canvas{display:block;width:1920px;height:1080px}</style>
+<canvas width="1920" height="1080"></canvas>
+<script>
+// Messier, 24 s. Everything is drawn from t: render(t). The voice's own times are in guion-en.json.
+const DUR=window.DUR=24,W=1920,H=1080,DAY='#c4d3d6',NIGHT='#0b1012',c=document.querySelector('canvas'),g=c.getContext('2d');
+const noise=(i,k)=>{const x=Math.sin(i*91.17+k*217.3)*24634.6;return x-Math.floor(x)};
+const cl=x=>Math.max(0,Math.min(1,x)),u=(t,a,b)=>cl((t-a)/(b-a)),out=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2,mix=(a,b,k)=>a+(b-a)*k,back=x=>x<=0?0:1+2.2*(x-1)**3+1.2*(x-1)**2;
+const DUST=Array.from({length:1000},(_,i)=>[noise(i,5)*W,noise(i,6)*H,.5+noise(i,7)*1.3]);
+const S=[];for(let k=0;S.length<45&&k<40000;k++){const x=90+noise(k,1)*1640,y=70+noise(k,2)*590,r=6+noise(k,3)**3*36;if(x>1180&&y>405)continue;if(S.some(s=>Math.hypot((s[0]-x)*.62,s[1]-y)<84*(k>9e3?.8:1)||(Math.abs(s[1]-y)<34&&Math.abs(s[0]-x)<128)))continue;S.push([x,y,r])}S.sort((a,b)=>a[0]-b[0]);
+const POP=S.map((_,i)=>[i,noise(i,11)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);const born=[];POP.forEach((i,k)=>born[i]=.25+2.1*(k/45)**.8);
+const TITLES=['Maps of 1874','Lemon tart','Lisbon to Porto by train','Garden moths','Paper crane, step by step','Tide times today','Crab Nebula','How to sharpen a chisel','Piano for sale','Rain radar','Sourdough, day three','Bus 47 timetable','The comet of 1758','Bike pump valves','Two rooms, sea view','What is a quince?','Old lighthouses','Chess endings','Knots that hold','A letter to the council','Film night','Ferns indoors'];
+const CAS=[[14,82,10],[25,25,14],[51,62,8.5],[75,20,11.5],[87,80,9]];
+const img={};window.listo=Promise.all([...['light-gather','light-gathered','light-crack','dark-release'].map(n=>new Promise(r=>{const m=img[n]=new Image;m.onload=r;m.src='cap/'+n+'.webp'})),document.fonts.load('800 100px DG'),document.fonts.load('700 30px DG'),document.fonts.load('600 60px DG')]);
+const T=(s,x,y,size,w=800,a=1,ls=-.05,al='left')=>{if(a<=0)return;g.globalAlpha=a;g.font=`${w} ${size}px DG`;g.letterSpacing=ls*size+'px';g.textAlign=al;g.fillText(s,x,y);g.textAlign='left';g.letterSpacing='0px';g.globalAlpha=1};
+// a line that rises into place from behind its own baseline, and leaves upwards
+const rise=(s,x,y,size,t,a,b,w=800,ls=-.05)=>{const i=out(u(t,a,a+.5)),o=io(u(t,b-.32,b));if(i<=0||o>=1)return;g.save();g.beginPath();g.rect(x-size*.1,y-size*.8,W,size*1.02);g.clip();T(s,x,y+size*1.02*(1-i)-size*1.02*o,size,w,1,ls);g.restore()};
+const dot=(x,y,r)=>{if(r<=0)return;g.beginPath();g.arc(x,y,r,0,7);g.fill()},ring=(x,y,r,q,lw=3)=>{if(q<=0)return;g.lineWidth=lw;g.beginPath();g.arc(x,y,r,-1.571,-1.571+6.283*q);g.stroke()};
+const dust=(a=.5)=>{g.globalAlpha=a;for(const[x,y,r]of DUST)dot(x,y,r);g.globalAlpha=1};
+function panel(n,x,y,s,k=1){const m=img[n],w=m.naturalWidth/3*s,h=m.naturalHeight/3*s;g.save();g.globalAlpha=cl(k*3);g.shadowColor='#0b101259';g.shadowBlur=70;g.shadowOffsetY=28;g.fillStyle=n[0]=='d'?NIGHT:DAY;g.beginPath();g.roundRect(x,y,w,h,30*s);g.fill();g.shadowColor='transparent';g.clip();g.drawImage(m,x,y,w,h);g.restore();g.save();g.globalAlpha=cl(k*3)*.32;g.strokeStyle=n[0]=='d'?DAY:NIGHT;g.lineWidth=2;g.beginPath();g.roundRect(x,y,w,h,30*s);g.stroke();g.restore()}
+function cursor(t,x0,y0,x1,y1,a,hit,gone){if(t<a||t>gone)return;const k=io(u(t,a,hit-.08)),x=mix(x0,x1,k),y=mix(y0,y1,k)-60*Math.sin(k*3.14),p=1-.16*Math.sin(3.14*u(t,hit-.06,hit+.16)),q=u(t,hit,hit+.45);g.save();if(q>0&&q<1){g.globalAlpha=1-q;ring(x1,y1,16+70*out(q),1,5);g.globalAlpha=1}g.globalAlpha=1-u(t,gone-.2,gone);g.translate(x,y);g.scale(2.1*p,2.1*p);g.beginPath();g.moveTo(0,0);g.lineTo(0,23);g.lineTo(5.6,18);g.lineTo(9.6,27);g.lineTo(13.6,25.200);g.lineTo(9.700,16.500);g.lineTo(17,16.200);g.closePath();g.fillStyle='#fff';g.strokeStyle=NIGHT;g.lineWidth=2.4;g.lineJoin='round';g.stroke();g.fill();g.restore()}
+// one colour swallows the other from the point just pressed
+function wipe(t,a,x,y,color,draw){const k=io(u(t,a,a+.75));if(k<=0)return;g.save();g.beginPath();g.arc(x,y,2250*k,0,7);g.clip();g.fillStyle=color;g.fillRect(0,0,W,H);draw();g.restore()}
+const ink=k=>{g.fillStyle=g.strokeStyle=k};
+const CLICK=6.95,NUM=i=>CLICK+.05+i*.037;
+
+function sky(t){ // 0 to 9.6
+  ink(NIGHT);const z=1+.05*io(u(t,2.6,6.4));g.save();g.translate(W/2,H/2);g.scale(z,z);g.translate(-W/2,-H/2);dust();
+  S.forEach(([x,y,r],i)=>{const b=back(u(t,born[i],born[i]+.4)),q=out(u(t,NUM(i),NUM(i)+.32)),tw=1+Math.sin(t*2.300+i*1.700)*.09*(1-q);ink(NIGHT);dot(x,y,r*b*tw);ring(x,y,r+11,q);if(q>0)T('M'+(i+1),x+r+18+(1-q)*-10,y+9,33,700,q,-.02)});g.restore();
+  const n=POP.filter((_,k)=>.25+2.1*(k/45)**.8<=t).length;ink(NIGHT);
+  if(n&&t<3.2){const o=io(u(t,2.85,3.15));g.save();g.beginPath();g.rect(0,720,W,300);g.clip();T(n+(n==1?' tab open':' tabs open'),84,960-320*o,310,800,1,-.06);g.restore()}
+  rise('Which one was it?',84,950,262,t,3.15,5.75,800,-.06);
+  const m=S.filter((_,i)=>NUM(i)<=t).length;if(m)T('M'+m,84,960,400,800,1,-.06);
+  const p=out(u(t,5.7,6.3));if(p>0)panel(t<CLICK+.08?'light-gather':'light-gathered',1290,mix(1100,t<CLICK+.08?500:460,p),1.4,p);
+  cursor(t,1980,1130,1590,825,6.05,CLICK,8.3)}
+function list(t){ // 9 to 13
+  ink(DAY);dust(.35);rise('Every link,',84,470,240,t,9.35,12.75);rise('in order.',84,660,240,t,9.55,12.75);
+  const sc=io(u(t,10.4,12.7))*1120;g.save();g.beginPath();g.rect(0,0,W,H);g.clip();
+  for(let i=0;i<22;i++){const[x,y,r]=S[i*2],k=io(u(t,9.1+i*.022,9.95+i*.022)),yy=130+i*100-sc,ex=out(u(t,9.75+i*.03,10.3+i*.03)),o=io(u(t,12.45,12.8));if(o>=1)return g.restore();
+    ink(DAY);g.globalAlpha=(1-o);dot(mix(x,1050,k),mix(y,yy-16,k),mix(r,11,k));g.globalAlpha=(1-o)*.3*ex;g.fillRect(1030,yy+32,810*ex,2);T('M'+(i+1),1088,yy+6,78,800,ex*(1-o),-.05);T(TITLES[i],1290,yy,46,550,ex*(1-o),-.015)}
+  g.restore()}
+function open(t){ // 12.7 to 16.4
+  ink(DAY);const p=out(u(t,12.8,13.4)),hit=14.75;rise('Paste any mess.',850,330,172,t,12.95,16.6);
+  if(p>0)panel('dark-release',130,mix(1150,110,p),1.5,p);
+  const L=['example.com/tickets','en.wikipedia.org/wiki/Charles_Messier','en.wikipedia.org/wiki/Crab_Nebula'];
+  L.forEach((s,i)=>{const a=hit+.1+i*.13,k=out(u(t,a,a+.75)),x=mix(415,890,k),y=mix(820,520+i*150,k)-130*Math.sin(3.14*k);if(k<=0)return;ink(DAY);dot(x,y,mix(4,[24,34,20][i],back(u(t,a,a+.6))));ring(890,520+i*150,[24,34,20][i]+12,out(u(t,a+.45,a+.85)));T(s,950,535+i*150,46,600,u(t,a+.4,a+.75),-.015)});
+  cursor(t,900,1150,415,820,13.7,hit,15.9)}
+function save(t){ // 16.2 to 19.7
+  ink(NIGHT);dust();const p=out(u(t,16.45,17)),hit=17.75;if(p>0)panel('light-crack',130,mix(1150,200,p),1.5,p);
+  const R=mix(46,235,back(u(t,hit+.05,hit+.75))),x=1290,y=560,b=back(u(t,16.7,17.2));ink(NIGHT);dot(x,y,R*b);
+  const q=out(u(t,hit+.3,hit+1.1));ring(x,y,R+26,q,5);if(q>0){g.fillStyle=DAY;T('ZIP',x,y+52,190,800,q,-.05,'center')}
+  ink(NIGHT);['manifest.json','icons','code'].forEach((s,i)=>{const k=out(u(t,hit+.55+i*.12,hit+1.2+i*.12)),A=[-.62,.12,.8][i],r=mix(R,R+130,k),X=x+Math.cos(A)*r,Y=y+Math.sin(A)*r;if(k>0){dot(X,Y,13*k);T(s,X+28,Y+12,42,650,k,-.015)}});
+  rise('Look inside.',850,180,170,t,16.6,19.6);cursor(t,800,1150,285,695,16.95,hit,18.9)}
+function sign(t){ // 19.4 to the end; it closes on the empty sky it began with
+  ink(DAY);const e=io(u(t,23.25,23.85)),s=4.3,ox=1290,oy=300;
+  const P=CAS.map(([a,b,r],i)=>{const from=S[[3,14,22,33,41][i]],k=io(u(t,19.75+i*.07,20.6+i*.07));return[mix(from[0],ox+a*s,k),mix(from[1],oy+b*s,k),mix(from[2],r*s,k)]});
+  g.globalAlpha=1;g.lineWidth=8*s;g.lineJoin='round';const q=io(u(t,20.45,21.2))*(1-e);
+  if(q>0){let len=0;const seg=P.slice(1).map((p,i)=>Math.hypot(p[0]-P[i][0],p[1]-P[i][1])),all=seg.reduce((a,b)=>a+b);g.beginPath();g.moveTo(P[0][0],P[0][1]);let left=all*q;for(let i=0;i<4&&left>0;i++){const k=Math.min(1,left/seg[i]);g.lineTo(mix(P[i][0],P[i+1][0],k),mix(P[i][1],P[i+1][1],k));left-=seg[i]}g.stroke()}
+  P.forEach(([x,y,r])=>dot(x,y,r*(1-e)));rise('Messier',84,600,390,t,19.95,23.75,800,-.055);rise('eyver.top/messier',92,740,76,t,20.9,23.7,650,-.02);rise('A free Chrome extension',92,830,54,t,21.1,23.65,550,-.015)}
+window.render=t=>{t=Math.min(t,DUR);g.setTransform(1,0,0,1,0,0);ink(DAY);g.fillStyle=DAY;g.fillRect(0,0,W,H);
+  if(t<9.8)sky(t);
+  if(t<17)wipe(t,8.95,1590,825,NIGHT,()=>{ink(DAY);t<12.75?list(t):(dust(.35),open(t))});
+  if(t>=16.1&&t<20.2)wipe(t,16.15,415,820,DAY,()=>save(t));
+  if(t>=19.35)wipe(t,19.4,1290,560,NIGHT,()=>{ink(DAY);dust(.35);sign(t)});
+  if(t>=23.3){const k=io(u(t,23.35,23.97));g.save();g.beginPath();g.arc(W/2,H/2,1150*k,0,7);g.clip();ink(NIGHT);g.fillStyle=DAY;g.fillRect(0,0,W,H);ink(NIGHT);dust();g.restore()}};
+</script>

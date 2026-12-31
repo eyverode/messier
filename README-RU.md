@@ -156,7 +156,7 @@ node --test test/*.test.mjs
 ## Благодарности
 
 - Вдохновлено [Open Multiple URLs](https://github.com/htrinter/Open-Multiple-URLs), Copy All URLs (Free) и [CRX Extractor/Downloader](https://chromewebstore.google.com/detail/crx-extractordownloader/ajkhmmldknmfjnmeedkbkkojgobmljda). Код написан с нуля и не содержит их кода.
-- Шрифт: [Darker Grotesque](https://github.com/bettergui/DarkerGrotesque), [OFL](extension/ui/darker-OFL.txt). Стеклянная панель сайта основана на liquid-glass от tombanaszek1-sketch, [MIT](docs/liquid-glass-LICENSE.txt).
+- Шрифт: [Darker Grotesque](https://github.com/bettergui/DarkerGrotesque), [OFL](extension/ui/darker-OFL.txt).
 - Музыка фильма: “Galactic Rap”, [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), сокращена и сведена с голосом и эффектами. Закадровый голос создан в ElevenLabs.
 
 ## Star History

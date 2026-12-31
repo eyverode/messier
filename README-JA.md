@@ -156,7 +156,7 @@ node --test test/*.test.mjs
 ## 謝辞
 
 - [Open Multiple URLs](https://github.com/htrinter/Open-Multiple-URLs)、Copy All URLs (Free)、[CRX Extractor/Downloader](https://chromewebstore.google.com/detail/crx-extractordownloader/ajkhmmldknmfjnmeedkbkkojgobmljda) から着想を得ました。コードはゼロから書かれ、それらのコードは含みません。
-- フォント: [Darker Grotesque](https://github.com/bettergui/DarkerGrotesque)、[OFL](extension/ui/darker-OFL.txt)。ウェブサイトのガラスのバーは tombanaszek1-sketch の liquid-glass を基にしています、[MIT](docs/liquid-glass-LICENSE.txt)。
+- フォント: [Darker Grotesque](https://github.com/bettergui/DarkerGrotesque)、[OFL](extension/ui/darker-OFL.txt)。
 - 映像の音楽: [Kevin MacLeod](https://incompetech.com/music/royalty-free/) の「Galactic Rap」、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。短く編集し、声と効果音を重ねました。ナレーションは ElevenLabs で作成しました。
 
 ## Star History

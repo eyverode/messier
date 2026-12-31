@@ -156,7 +156,7 @@ Los fallos, las ideas y los arreglos son bienvenidos: lee [CONTRIBUTING.md](CONT
 ## Agradecimientos
 
 - Inspirada en [Open Multiple URLs](https://github.com/htrinter/Open-Multiple-URLs), Copy All URLs (Free) y [CRX Extractor/Downloader](https://chromewebstore.google.com/detail/crx-extractordownloader/ajkhmmldknmfjnmeedkbkkojgobmljda). El código se escribió desde cero y no incluye nada de ellas.
-- Letra: [Darker Grotesque](https://github.com/bettergui/DarkerGrotesque), [OFL](extension/ui/darker-OFL.txt). La barra de vidrio de la web está adaptada de liquid-glass, de tombanaszek1-sketch, [MIT](docs/liquid-glass-LICENSE.txt).
+- Letra: [Darker Grotesque](https://github.com/bettergui/DarkerGrotesque), [OFL](extension/ui/darker-OFL.txt).
 - Música de la película: «Galactic Rap», de [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), recortada y mezclada con voz y efectos. Narración hecha con ElevenLabs.
 
 ## Star History

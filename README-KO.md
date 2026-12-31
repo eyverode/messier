@@ -156,7 +156,7 @@ node --test test/*.test.mjs
 ## 감사의 말
 
 - [Open Multiple URLs](https://github.com/htrinter/Open-Multiple-URLs), Copy All URLs (Free), [CRX Extractor/Downloader](https://chromewebstore.google.com/detail/crx-extractordownloader/ajkhmmldknmfjnmeedkbkkojgobmljda)에서 영감을 받았습니다. 코드는 처음부터 새로 썼으며 그들의 코드는 포함하지 않습니다.
-- 글꼴: [Darker Grotesque](https://github.com/bettergui/DarkerGrotesque), [OFL](extension/ui/darker-OFL.txt). 웹사이트의 유리 바는 tombanaszek1-sketch의 liquid-glass를 바탕으로 했습니다, [MIT](docs/liquid-glass-LICENSE.txt).
+- 글꼴: [Darker Grotesque](https://github.com/bettergui/DarkerGrotesque), [OFL](extension/ui/darker-OFL.txt).
 - 영상 음악: [Kevin MacLeod](https://incompetech.com/music/royalty-free/)의 “Galactic Rap”, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 길이를 줄이고 음성 및 효과음과 섞었습니다. 내레이션은 ElevenLabs로 만들었습니다.
 
 ## Star History

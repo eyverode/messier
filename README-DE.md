@@ -156,7 +156,7 @@ Fehlerberichte, Ideen und Korrekturen sind willkommen: Lies [CONTRIBUTING.md](CO
 ## Danksagung
 
 - Angeregt von [Open Multiple URLs](https://github.com/htrinter/Open-Multiple-URLs), Copy All URLs (Free) und [CRX Extractor/Downloader](https://chromewebstore.google.com/detail/crx-extractordownloader/ajkhmmldknmfjnmeedkbkkojgobmljda). Der Code ist von Grund auf neu und enthält nichts von ihnen.
-- Schrift: [Darker Grotesque](https://github.com/bettergui/DarkerGrotesque), [OFL](extension/ui/darker-OFL.txt). Die Glasleiste der Website ist aus liquid-glass von tombanaszek1-sketch abgeleitet, [MIT](docs/liquid-glass-LICENSE.txt).
+- Schrift: [Darker Grotesque](https://github.com/bettergui/DarkerGrotesque), [OFL](extension/ui/darker-OFL.txt).
 - Filmmusik: „Galactic Rap“ von [Kevin MacLeod](https://incompetech.com/music/royalty-free/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), gekürzt und mit Stimme und Effekten gemischt. Sprecherstimme mit ElevenLabs erzeugt.
 
 ## Star History
